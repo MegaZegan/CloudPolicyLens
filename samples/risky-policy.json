@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AdminEverything",
+      "Effect": "Allow",
+      "Action": "*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PublicReadSecretBucket",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::company-sensitive-data/*"
+    },
+    {
+      "Sid": "PipelinePassRole",
+      "Effect": "Allow",
+      "Action": ["iam:PassRole"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SecretRead",
+      "Effect": "Allow",
+      "Action": ["secretsmanager:GetSecretValue", "kms:Decrypt"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NotActionExample",
+      "Effect": "Allow",
+      "NotAction": "iam:DeleteUser",
+      "Resource": "*"
+    }
+  ]
+}

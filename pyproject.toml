@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudpolicylens"
+version = "0.1.0"
+description = "Defensive cloud IAM policy linter for risky permissions, public principals, and weak guardrails."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Your Name" }]
+license = { text = "MIT" }
+keywords = ["cloud-security", "iam", "policy-as-code", "aws", "blue-team"]
+
+[project.scripts]
+cloudpolicylens = "cloudpolicylens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
